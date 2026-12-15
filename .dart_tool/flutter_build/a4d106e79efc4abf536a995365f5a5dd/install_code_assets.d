@@ -1,0 +1,1 @@
+ C:\\Users\\asus_\\AndroidStudioProjects\\petconnect\\.dart_tool\\flutter_build\\a4d106e79efc4abf536a995365f5a5dd\\native_assets.json: 

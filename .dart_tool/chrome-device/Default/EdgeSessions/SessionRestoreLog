@@ -1,0 +1,100 @@
+{"logTime": "1215/074632", "session": "START"}
+{"logTime": "1215/074632", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/074632", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/074632", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/074632", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/074635", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:909 FindLastSessionFile", "message": "No session files found for SessionType SessionRestore"}
+{"logTime": "1215/074659", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/074659", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/074659", "session": "END"}
+{"logTime": "1215/074905", "session": "START"}
+{"logTime": "1215/074905", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/074905", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/074905", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/074905", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/074937", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/074937", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/074937", "session": "END"}
+{"logTime": "1215/082140", "session": "START"}
+{"logTime": "1215/082140", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/082140", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/082140", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/082140", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/082142", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/092144", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/092144", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/094513", "session": "START"}
+{"logTime": "1215/094513", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/094514", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/094514", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/094514", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/094516", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/094516", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/094857", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/094857", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/094857", "session": "END"}
+{"logTime": "1215/094951", "session": "START"}
+{"logTime": "1215/094951", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/094951", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/094951", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/094951", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/094954", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441796502537876, for SessionType SessionRestore"}
+{"logTime": "1215/094954", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/094954", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/095811", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/095811", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/095811", "session": "END"}
+{"logTime": "1215/180842", "session": "START"}
+{"logTime": "1215/180842", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/180842", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/180842", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/180842", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/180844", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801516504137, for SessionType SessionRestore"}
+{"logTime": "1215/180844", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441796502537876, for SessionType SessionRestore"}
+{"logTime": "1215/180844", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/180844", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/204843", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/204843", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/204844", "session": "END"}
+{"logTime": "1215/214022", "session": "START"}
+{"logTime": "1215/214022", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/214022", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/214022", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/214022", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/214024", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801794417886, for SessionType SessionRestore"}
+{"logTime": "1215/214024", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801516504137, for SessionType SessionRestore"}
+{"logTime": "1215/214024", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441796502537876, for SessionType SessionRestore"}
+{"logTime": "1215/214024", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/214024", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/214151", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/214151", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/214151", "session": "END"}
+{"logTime": "1215/214727", "session": "START"}
+{"logTime": "1215/214727", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/214727", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/214727", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/214727", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441831724817707, for SessionType SessionRestore"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801794417886, for SessionType SessionRestore"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801516504137, for SessionType SessionRestore"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441796502537876, for SessionType SessionRestore"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/214730", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/215039", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/215039", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/215039", "session": "END"}
+{"logTime": "1215/215224", "session": "START"}
+{"logTime": "1215/215224", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionServiceEvent: kStart - {\r\n   \"crashed\": false,\r\n   \"type\": 0\r\n}\r\n"}
+{"logTime": "1215/215224", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:445 EdgeLogLastSessionExitTypeOnStartup", "message": "Previous Session Exit Type: PreviousSessionExitType::kNormalBrowserShutDown"}
+{"logTime": "1215/215224", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1754 DetermineURLsAndLaunch", "message": "Startup Preference: 0"}
+{"logTime": "1215/215224", "level": "INFO", "location": "chrome\\browser\\ui\\startup\\startup_browser_creator_impl.cc:1756 DetermineURLsAndLaunch", "message": "Browser Open Behavior: 0"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441844424654995, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441831724817707, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801794417886, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441801516504137, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441796502537876, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794548189070, for SessionType SessionRestore"}
+{"logTime": "1215/215227", "level": "INFO", "location": "components\\sessions\\core\\command_storage_backend.cc:939 DeleteLastSessionFiles", "message": "Delete session file Session_13441794395255738, for SessionType SessionRestore"}
+{"logTime": "1215/220146", "level": "INFO", "location": "chrome\\browser\\sessions\\session_service_log.cc:326 EdgeLogSessionServiceMessage", "message": "SessionService exit: 1 tabs, 1 windows across the session."}
+{"logTime": "1215/220146", "level": "INFO", "location": "chrome\\browser\\sessions\\edge_exit_type_tracker.cc:192 SetExitTypeInternal", "message": "Clearing autorestore crash exit count for profile"}
+{"logTime": "1215/220146", "session": "END"}

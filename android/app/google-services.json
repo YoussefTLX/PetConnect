@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "596762526553",
+    "project_id": "petconnect-a859c",
+    "storage_bucket": "petconnect-a859c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:596762526553:android:f466903fb0e674d5e74248",
+        "android_client_info": {
+          "package_name": "com.example.petconnect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBd-1lACz7mZPTsMseR4qODUfxzotbVirQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
