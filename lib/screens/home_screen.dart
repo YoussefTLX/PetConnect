@@ -1,229 +1,89 @@
-
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../models/pet.dart';
-import '../models/application.dart';
 import '../services/pet_service.dart';
-import '../services/application_service.dart';
-import '../services/auth_service.dart';
-import 'login_screen.dart';
-import 'my_applications_screen.dart';
+import '../services/saved_pets_store.dart';
+import 'pet_details_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+const Color _navy = Color(0xFF202B49);
+const Color _coral = Color(0xFFE24832);
+
+// Discover page.
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  Future<void> applyForPet(BuildContext context, Pet pet) async {
-    final controller = TextEditingController();
 
-    final message = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) {
-        return AlertDialog(
-          title: Text('Adopt ${pet.name}'),
-          content: TextField(
-            controller: controller,
-            maxLines: 4,
-            decoration: const InputDecoration(
-              hintText: 'Tell the shelter why you want to adopt this pet...',
-              border: OutlineInputBorder(),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-              },
-              child: const Text('Cancel'),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogContext, controller.text.trim());
-              },
-              child: const Text('Submit Application'),
-            ),
-          ],
-        );
-      },
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+// Fallback image shown if a pet image is missing or fails to load.
+class _PetImagePlaceholder extends StatelessWidget {
+  const _PetImagePlaceholder();
+
+  @override
+  Widget build(BuildContext context) {
+    return const ColoredBox(
+      color: Color(0xFFF1E1D8),
+      child: Center(
+        child: Icon(Icons.pets, size: 60),
+      ),
     );
+  }
+}
 
-    controller.dispose();
+class _HomeScreenState extends State<HomeScreen> {
+  // Search field state.
+  final TextEditingController _searchController = TextEditingController();
+  final FocusNode _searchFocusNode = FocusNode();
 
-    if (message == null) return;
+  // Selected pet category filter.
+  String _category = 'All';
 
-    if (message.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please write a message first.')),
-      );
-      return;
-    }
+  // Create the Firebase pet stream once so it is not restarted while typing.
+  late final Stream<List<Pet>> _petsStream =
+  PetService().getAvailablePets();
 
-    try {
-      final user = FirebaseAuth.instance.currentUser;
-
-      if (user == null) {
-        throw Exception('Please log in first.');
-      }
-
-      final userDoc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(user.uid)
-          .get();
-
-      if (!userDoc.exists) {
-        throw Exception('User profile not found.');
-      }
-
-      final adopterName = userDoc.data()?['name'] ?? '';
-
-      if (adopterName.toString().isEmpty) {
-        throw Exception('Your user profile has no name.');
-      }
-
-      final application = AdoptionApplication(
-        petId: pet.id!,
-        petName: pet.name,
-        adopterId: user.uid,
-        adopterName: adopterName,
-        shelterId: pet.shelterId,
-        message: message,
-        status: 'Pending',
-      );
-
-      await ApplicationService().submitApplication(application);
-
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Application submitted successfully!'),
-        ),
-      );
-    } catch (e) {
-      if (!context.mounted) return;
-
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Error: $e')),
-      );
-    }
+  // Discover opens the full animal and shelter information page.
+  void showPetDetails(BuildContext context, Pet pet) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => PetDetailsScreen(pet: pet)),
+    );
   }
 
-  void showPetDetails(BuildContext context, Pet pet) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheetContext) {
-        return Padding(
-          padding: const EdgeInsets.all(20),
-          child: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                if (pet.imageUrl.isNotEmpty)
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
-                    child: Image.network(
-                      pet.imageUrl,
-                      width: double.infinity,
-                      height: 250,
-                      fit: BoxFit.contain,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const SizedBox(
-                          height: 150,
-                          child: Center(
-                            child: Icon(Icons.pets, size: 80),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                const SizedBox(height: 15),
-                Text(
-                  pet.name,
-                  style: const TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text('Type: ${pet.type}'),
-                Text('Breed: ${pet.breed}'),
-                Text('Age: ${pet.age}'),
-                Text('Gender: ${pet.gender}'),
-                const SizedBox(height: 10),
-                Text(pet.description),
-                const SizedBox(height: 20),
-                SizedBox(
-                  width: double.infinity,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      Navigator.pop(sheetContext);
-                      applyForPet(context, pet);
-                    },
-                    child: const Text('Apply for Adoption'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
+  @override
+  void dispose() {
+    _searchController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('PetConnect'),
-        actions: [
-          IconButton(
-            tooltip: 'My Applications',
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const MyApplicationsScreen(),
-                ),
-              );
-            },
-            icon: const Icon(Icons.assignment),
-          ),
-          IconButton(
-            onPressed: () async {
-              await AuthService().logout();
+      // Logo and adopter navigation bar.
 
-              if (!context.mounted) return;
 
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                  builder: (context) => const LoginScreen(),
-                ),
-                    (route) => false,
-              );
-            },
-            icon: const Icon(Icons.logout),
-          ),
-        ],
-      ),
+      // Existing background asset and light readability overlay.
       body: Stack(
         children: [
           Positioned.fill(
             child: Image.asset(
               'assets/background.jpg',
               fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => const SizedBox.shrink(),
             ),
           ),
           Positioned.fill(
-            child: Container(
-              color: Colors.white.withOpacity(0.75),
+            child: ColoredBox(
+              color: Colors.white.withOpacity(0.25),
             ),
           ),
+
+          // Existing Firebase stream of available pets.
           StreamBuilder<List<Pet>>(
-            stream: PetService().getAvailablePets(),
+            stream: _petsStream,
             builder: (context, snapshot) {
               if (snapshot.connectionState == ConnectionState.waiting) {
                 return const Center(
@@ -238,15 +98,22 @@ class HomeScreen extends StatelessWidget {
               }
 
               final pets = snapshot.data ?? [];
+              final query = _searchController.text.trim().toLowerCase();
 
-              if (pets.isEmpty) {
-                return const Center(
-                  child: Text(
-                    'No available animals yet.',
-                    style: TextStyle(fontSize: 18),
-                  ),
-                );
-              }
+              // Apply search text and category to the loaded pets.
+              final visiblePets = pets.where((pet) {
+                final type = pet.type.toLowerCase();
+
+                final matchesCategory = _category == 'All' ||
+                    type.contains(_category.toLowerCase());
+
+                final matchesSearch = query.isEmpty ||
+                    pet.name.toLowerCase().contains(query) ||
+                    type.contains(query) ||
+                    pet.breed.toLowerCase().contains(query);
+
+                return matchesCategory && matchesSearch;
+              }).toList();
 
               return ListView(
                 padding: const EdgeInsets.all(16),
@@ -263,82 +130,169 @@ class HomeScreen extends StatelessWidget {
                     'Meet the animals waiting for a loving home.',
                   ),
                   const SizedBox(height: 20),
-                  ...pets.map((pet) {
-                    return Card(
-                      margin: const EdgeInsets.only(bottom: 18),
-                      elevation: 4,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(15),
+
+                  // Search field filters pets by name, breed, or type.
+                  TextField(
+                    controller: _searchController,
+                    focusNode: _searchFocusNode,
+                    onChanged: (_) => setState(() {}),
+                    decoration: InputDecoration(
+                      hintText: 'Search by name, breed, or type',
+                      prefixIcon: const Icon(Icons.search),
+                      filled: true,
+                      fillColor: Colors.white,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: BorderSide.none,
                       ),
-                      clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            width: double.infinity,
-                            color: Colors.grey.shade100,
-                            child: pet.imageUrl.isNotEmpty
-                                ? Image.network(
-                              pet.imageUrl,
-                              width: double.infinity,
-                              height: 220,
-                              fit: BoxFit.contain,
-                              errorBuilder:
-                                  (context, error, stackTrace) {
-                                return const SizedBox(
-                                  height: 220,
-                                  child: Center(
-                                    child: Icon(
-                                      Icons.pets,
-                                      size: 70,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+
+                  // Category filter chips.
+                  Wrap(
+                    spacing: 8,
+                    children: ['All', 'Dog', 'Cat'].map((category) {
+                      return ChoiceChip(
+                        label: Text(
+                          category == 'All' ? 'All pets' : '${category}s',
+                        ),
+                        selected: _category == category,
+                        onSelected: (_) {
+                          setState(() {
+                            _category = category;
+                          });
+                        },
+                      );
+                    }).toList(),
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Responsive card grid: two columns normally, three on wide screens.
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      const gap = 12.0;
+                      final columns = constraints.maxWidth >= 850 ? 3 : 2;
+                      final cardWidth =
+                          (constraints.maxWidth - gap * (columns - 1)) /
+                              columns;
+
+                      if (visiblePets.isEmpty) {
+                        return const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 30),
+                          child: Center(
+                            child: Text('No pets found. Try another search.'),
+                          ),
+                        );
+                      }
+
+                      return Wrap(
+                        spacing: gap,
+                        runSpacing: gap,
+                        children: visiblePets.map((pet) {
+                          // Check whether this pet is currently saved.
+                          final isSaved =
+                          SavedPetsStore.instance.contains(pet);
+
+                          return SizedBox(
+                            width: cardWidth,
+                            child: Card(
+                              margin: EdgeInsets.zero,
+                              elevation: 4,
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(15),
+                              ),
+                              clipBehavior: Clip.antiAlias,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  // Pet image with heart save toggle over it.
+                                  SizedBox(
+                                    width: double.infinity,
+                                    height: 190,
+                                    child: Stack(
+                                      fit: StackFit.expand,
+                                      children: [
+                                        if (pet.imageUrl.isNotEmpty)
+                                          Image.network(
+                                            pet.imageUrl,
+                                            fit: BoxFit.contain,
+                                            errorBuilder: (_, __, ___) =>
+                                            const _PetImagePlaceholder(),
+                                          )
+                                        else
+                                          const _PetImagePlaceholder(),
+
+                                        Positioned(
+                                          top: 8,
+                                          right: 8,
+                                          child: IconButton(
+                                            tooltip: isSaved
+                                                ? 'Remove from saved'
+                                                : 'Save pet',
+                                            style: IconButton.styleFrom(
+                                              backgroundColor:
+                                              Colors.white.withOpacity(0.92),
+                                            ),
+                                            icon: Icon(
+                                              isSaved
+                                                  ? Icons.favorite
+                                                  : Icons.favorite_border,
+                                              color: _coral,
+                                            ),
+                                            onPressed: () {
+                                              // Update shared store so SavedScreen sees it.
+                                              SavedPetsStore.instance
+                                                  .toggle(pet);
+                                              setState(() {});
+                                            },
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
-                                );
-                              },
-                            )
-                                : const SizedBox(
-                              height: 220,
-                              child: Center(
-                                child: Icon(
-                                  Icons.pets,
-                                  size: 70,
-                                ),
+
+                                  // Pet name, summary, and details button.
+                                  Padding(
+                                    padding: const EdgeInsets.all(15),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                      CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          pet.name,
+                                          style: const TextStyle(
+                                            fontSize: 21,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          '${pet.type} · ${pet.breed} · ${pet.age}',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(height: 12),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: ElevatedButton(
+                                            onPressed: () {
+                                              showPetDetails(context, pet);
+                                            },
+                                            child: const Text('View Details'),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(15),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  pet.name,
-                                  style: const TextStyle(
-                                    fontSize: 21,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(height: 5),
-                                Text(
-                                  '${pet.type} • ${pet.breed} • ${pet.age}',
-                                ),
-                                const SizedBox(height: 12),
-                                SizedBox(
-                                  width: double.infinity,
-                                  child: ElevatedButton(
-                                    onPressed: () {
-                                      showPetDetails(context, pet);
-                                    },
-                                    child: const Text('View Details'),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    );
-                  }),
+                          );
+                        }).toList(),
+                      );
+                    },
+                  ),
                 ],
               );
             },

@@ -8,7 +8,6 @@ class ApplicationService {
   final FirebaseFirestore _firestore = FirebaseFirestore.instance;
   final FirebaseAuth _auth = FirebaseAuth.instance;
 
-  // SUBMIT APPLICATION
   Future<void> submitApplication(
       AdoptionApplication application,
       ) async {
@@ -27,7 +26,7 @@ class ApplicationService {
     );
   }
 
-  // GET SHELTER APPLICATIONS
+
   Stream<List<AdoptionApplication>> getShelterApplications() {
     final user = _auth.currentUser;
 
@@ -49,7 +48,7 @@ class ApplicationService {
     });
   }
 
-  // GET ADOPTER APPLICATIONS
+
   Stream<List<AdoptionApplication>> getAdopterApplications() {
     final user = _auth.currentUser;
 
@@ -71,7 +70,7 @@ class ApplicationService {
     });
   }
 
-  // UPDATE APPLICATION STATUS
+
   Future<void> updateApplicationStatus(
       String applicationId,
       String status,

@@ -7,6 +7,7 @@ import '../services/application_service.dart';
 class ApplicationScreen extends StatelessWidget {
   const ApplicationScreen({super.key});
 
+
   Future<void> changeStatus(
       BuildContext context,
       AdoptionApplication application,
@@ -37,9 +38,7 @@ class ApplicationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Adoption Requests'),
-      ),
+
 
       body: Stack(
         children: [
@@ -107,6 +106,12 @@ class ApplicationScreen extends StatelessWidget {
                           const SizedBox(height: 10),
 
                           Text('Applicant: ${application.adopterName}'),
+
+                          const SizedBox(height: 6),
+
+                          Text('Location: ${application.adopterLocation.isEmpty ? 'Not provided' : application.adopterLocation}'),
+                          Text('Age: ${application.adopterAge.isEmpty ? 'Not provided' : application.adopterAge}'),
+                          Text('Gender: ${application.adopterGender.isEmpty ? 'Not provided' : application.adopterGender}'),
 
                           const SizedBox(height: 8),
 

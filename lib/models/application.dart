@@ -7,6 +7,9 @@ class AdoptionApplication {
   final String petName;
   final String adopterId;
   final String adopterName;
+  final String adopterLocation;
+  final String adopterAge;
+  final String adopterGender;
   final String shelterId;
   final String message;
   final String status;
@@ -18,6 +21,9 @@ class AdoptionApplication {
     required this.petName,
     required this.adopterId,
     required this.adopterName,
+    this.adopterLocation = '',
+    this.adopterAge = '',
+    this.adopterGender = '',
     required this.shelterId,
     required this.message,
     this.status = 'Pending',
@@ -30,6 +36,9 @@ class AdoptionApplication {
       'petName': petName,
       'adopterId': adopterId,
       'adopterName': adopterName,
+      'adopterLocation': adopterLocation,
+      'adopterAge': adopterAge,
+      'adopterGender': adopterGender,
       'shelterId': shelterId,
       'message': message,
       'status': status,
@@ -49,6 +58,9 @@ class AdoptionApplication {
       petName: map['petName'] ?? '',
       adopterId: map['adopterId'] ?? '',
       adopterName: map['adopterName'] ?? '',
+      adopterLocation: map['adopterLocation'] ?? '',
+      adopterAge: map['adopterAge'] ?? '',
+      adopterGender: map['adopterGender'] ?? '',
       shelterId: map['shelterId'] ?? '',
       message: map['message'] ?? '',
       status: map['status'] ?? 'Pending',

@@ -7,6 +7,7 @@ import '../services/pet_service.dart';
 class ManageAnimalsScreen extends StatelessWidget {
   const ManageAnimalsScreen({super.key});
 
+
   Future<void> deleteAnimal(BuildContext context, String petId) async {
     final confirm = await showDialog<bool>(
       context: context,
@@ -209,9 +210,7 @@ class ManageAnimalsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Manage Animals'),
-      ),
+
       body: Stack(
         children: [
           Positioned.fill(

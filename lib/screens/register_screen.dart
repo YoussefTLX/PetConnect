@@ -1,21 +1,27 @@
-
 import 'package:flutter/material.dart';
+
 import '../services/auth_service.dart';
+import 'adopter_shell.dart';
+import 'shelter_dashboard.dart';
+
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
 
   @override
-  State<RegisterScreen> createState() {
-    return _RegisterScreenState();
-  }
+  State<RegisterScreen> createState() => _RegisterScreenState();
 }
 
 class _RegisterScreenState extends State<RegisterScreen> {
-
   final nameController = TextEditingController();
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
+
+  final AuthService _authService = AuthService();
+
+  // The new account type selected in the registration form.
+  String _selectedRole = 'adopter';
+  bool _isRegistering = false;
 
   @override
   void dispose() {
@@ -23,19 +29,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     emailController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
-
     super.dispose();
   }
-  final AuthService _authService = AuthService();
 
   Future<void> register() async {
-    String name = nameController.text.trim();
-    String email = emailController.text.trim();
-    String password = passwordController.text;
-    String confirmPassword = confirmPasswordController.text;
+    final name = nameController.text.trim();
+    final email = emailController.text.trim();
+    final password = passwordController.text;
+    final confirmPassword = confirmPasswordController.text;
 
-    if (name.isEmpty || email.isEmpty ||
-        password.isEmpty || confirmPassword.isEmpty) {
+    if (name.isEmpty ||
+        email.isEmpty ||
+        password.isEmpty ||
+        confirmPassword.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please fill all fields')),
       );
@@ -65,32 +71,43 @@ class _RegisterScreenState extends State<RegisterScreen> {
       return;
     }
 
-    try {
-      final userCredential =
-      await _authService.register(email, password);
+    setState(() => _isRegistering = true);
 
+    try {
+      // Firebase creates the account and signs it in.
+      final userCredential = await _authService.register(email, password);
       final userId = userCredential.user!.uid;
 
+      // Save the selected adopter or shelter role with the profile.
       await _authService.saveUserProfile(
         userId: userId,
         name: name,
         email: email,
+        role: _selectedRole,
       );
 
       if (!mounted) return;
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Account created successfully!'),
-        ),
-      );
+      // Send the newly registered account to its matching start page.
+      final destination = _selectedRole == 'shelter'
+          ? const ShelterDashboard()
+          : const AdopterShell();
 
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => destination),
+            (route) => false,
+      );
     } catch (e) {
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(e.toString())),
       );
+    } finally {
+      if (mounted) {
+        setState(() => _isRegistering = false);
+      }
     }
   }
 
@@ -99,6 +116,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     return Scaffold(
       body: Stack(
         children: [
+          // Existing app background.
           Positioned.fill(
             child: Image.asset(
               'assets/background.jpg',
@@ -106,6 +124,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             ),
           ),
 
+          // Registration form.
           Center(
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
@@ -116,7 +135,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   color: Colors.white.withOpacity(0.92),
                   borderRadius: BorderRadius.circular(20),
                 ),
-
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -124,9 +142,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                       'assets/logo.png',
                       height: 120,
                     ),
-
                     const SizedBox(height: 20),
-
                     const Text(
                       'Create Account',
                       style: TextStyle(
@@ -134,18 +150,42 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     const SizedBox(height: 25),
+
+                    // Choose whether this account is an adopter or shelter.
+                    DropdownButtonFormField<String>(
+                      value: _selectedRole,
+                      decoration: const InputDecoration(
+                        labelText: 'Account type',
+                        prefixIcon: Icon(Icons.account_circle_outlined),
+                        border: OutlineInputBorder(),
+                      ),
+                      items: const [
+                        DropdownMenuItem(
+                          value: 'adopter',
+                          child: Text('Adopter'),
+                        ),
+                        DropdownMenuItem(
+                          value: 'shelter',
+                          child: Text('Shelter'),
+                        ),
+                      ],
+                      onChanged: (value) {
+                        if (value != null) {
+                          setState(() => _selectedRole = value);
+                        }
+                      },
+                    ),
+                    const SizedBox(height: 15),
 
                     TextField(
                       controller: nameController,
                       decoration: const InputDecoration(
-                        labelText: 'Full Name',
+                        labelText: 'Full Name or Shelter Name',
                         prefixIcon: Icon(Icons.person),
                         border: OutlineInputBorder(),
                       ),
                     ),
-
                     const SizedBox(height: 15),
 
                     TextField(
@@ -157,7 +197,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         border: OutlineInputBorder(),
                       ),
                     ),
-
                     const SizedBox(height: 15),
 
                     TextField(
@@ -169,7 +208,6 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         border: OutlineInputBorder(),
                       ),
                     ),
-
                     const SizedBox(height: 15),
 
                     TextField(
@@ -181,26 +219,22 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         border: OutlineInputBorder(),
                       ),
                     ),
-
                     const SizedBox(height: 20),
 
                     SizedBox(
                       width: double.infinity,
                       child: ElevatedButton(
-                        onPressed: register,
-                        child: const Text('Register'),
+                        onPressed: _isRegistering ? null : register,
+                        child: Text(
+                          _isRegistering ? 'Creating account...' : 'Register',
+                        ),
                       ),
                     ),
-
                     const SizedBox(height: 10),
 
                     TextButton(
-                      onPressed: () {
-                        Navigator.pop(context);
-                      },
-                      child: const Text(
-                        'Already have an account? Login',
-                      ),
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Already have an account? Login'),
                     ),
                   ],
                 ),

@@ -8,6 +8,7 @@ import '../services/pet_service.dart';
 class AddPetScreen extends StatefulWidget {
   const AddPetScreen({super.key});
 
+
   @override
   State<AddPetScreen> createState() {
     return _AddPetScreenState();
@@ -112,9 +113,7 @@ class _AddPetScreenState extends State<AddPetScreen> {
   Widget build(BuildContext context) {
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Add New Animal'),
-      ),
+
 
       body: Stack(
         children: [

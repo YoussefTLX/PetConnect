@@ -1,7 +1,7 @@
 import '../services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'register_screen.dart';
-import 'home_screen.dart';
+import 'adopter_shell.dart';
 import 'shelter_dashboard.dart';
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -45,7 +45,7 @@ class _LoginScreenState extends State<LoginScreen> {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
-            builder: (context) => const HomeScreen(),
+            builder: (context) => const AdopterShell(),
           ),
         );
       } else if (role == 'shelter') {

@@ -30,11 +30,12 @@ class AuthService {
     required String userId,
     required String name,
     required String email,
+    required String role,
   }) async {
     await _firestore.collection('users').doc(userId).set({
       'name': name,
       'email': email,
-      'role': 'adopter',
+      'role': role,
       'createdAt': FieldValue.serverTimestamp(),
     });
   }
