@@ -1,3 +1,5 @@
-2026/12/15-23:47:43.323 cc0 Reusing MANIFEST C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
-2026/12/15-23:47:43.328 cc0 Recovering log #3
-2026/12/15-23:47:43.331 cc0 Reusing old log C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\EdgeCoupons/coupons_data.db/000003.log 
+2026/12/21-09:28:39.848 9630 Recovering log #4
+2026/12/21-09:28:39.895 9630 Delete type=0 #3
+2026/12/21-09:28:39.895 9630 Delete type=0 #4
+2026/12/21-09:28:39.896 9630 Delete type=3 #1
+2026/12/21-09:28:39.896 9630 Delete type=3 #2

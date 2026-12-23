@@ -1,3 +1,7 @@
-2026/12/15-23:47:27.656 8124 Reusing MANIFEST C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Site Characteristics Database/MANIFEST-000001
-2026/12/15-23:47:27.657 8124 Recovering log #3
-2026/12/15-23:47:27.658 8124 Reusing old log C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Site Characteristics Database/000003.log 
+2026/12/21-09:28:23.252 b0c Recovering log #4
+2026/12/21-09:28:23.252 b0c Level-0 table #6: started
+2026/12/21-09:28:23.255 b0c Level-0 table #6: 170 bytes OK
+2026/12/21-09:28:23.267 b0c Delete type=0 #3
+2026/12/21-09:28:23.267 b0c Delete type=0 #4
+2026/12/21-09:28:23.267 b0c Delete type=3 #1
+2026/12/21-09:28:23.267 b0c Delete type=3 #2

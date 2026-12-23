@@ -1,3 +1,7 @@
-2026/12/15-23:47:27.640 7f0c Reusing MANIFEST C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Service Worker\Database/MANIFEST-000001
-2026/12/15-23:47:27.642 7f0c Recovering log #3
-2026/12/15-23:47:27.643 7f0c Reusing old log C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Service Worker\Database/000003.log 
+2026/12/21-09:28:23.243 62c0 Recovering log #4
+2026/12/21-09:28:23.243 62c0 Level-0 table #6: started
+2026/12/21-09:28:23.246 62c0 Level-0 table #6: 1084 bytes OK
+2026/12/21-09:28:23.262 62c0 Delete type=0 #3
+2026/12/21-09:28:23.262 62c0 Delete type=0 #4
+2026/12/21-09:28:23.262 62c0 Delete type=3 #1
+2026/12/21-09:28:23.262 62c0 Delete type=3 #2

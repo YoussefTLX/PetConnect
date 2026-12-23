@@ -97,3 +97,82 @@
 2026-12-15 21:52:25.028: [INFO] BookmarksLoadDropped droppedNodes=0
 2026-12-15 21:52:25.028: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
 2026-12-15 22:01:46.230: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 08:41:35.767: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.461e2b8a\flutter_tools_chrome_device.c97a43f3\Default
+2026-12-16 08:41:35.767: [INFO] Profiles total count: 1
+2026-12-16 08:41:35.767: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.461e2b8a\flutter_tools_chrome_device.c97a43f3\Default lastActive=null
+2026-12-16 08:41:35.767: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.461e2b8a\flutter_tools_chrome_device.c97a43f3\Default
+2026-12-16 08:41:35.767: [INFO] VisibilityChanged: 0
+2026-12-16 08:41:35.832: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-16 08:41:35.843: [INFO] OnDoneLoading sync enabled: 0
+2026-12-16 08:41:35.843: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-16 08:41:35.843: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-16 08:41:35.843: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-16 09:45:52.958: [INFO] VisibilityChanged: 1
+2026-12-16 09:45:58.248: [INFO] VisibilityChanged: 0
+2026-12-16 11:11:04.211: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 08:21:02.359: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.fb38c12c\flutter_tools_chrome_device.14d98d0\Default
+2026-12-20 08:21:02.359: [INFO] Profiles total count: 1
+2026-12-20 08:21:02.359: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.fb38c12c\flutter_tools_chrome_device.14d98d0\Default lastActive=null
+2026-12-20 08:21:02.359: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.fb38c12c\flutter_tools_chrome_device.14d98d0\Default
+2026-12-20 08:21:02.359: [INFO] VisibilityChanged: 0
+2026-12-20 08:21:02.504: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-20 08:21:02.505: [INFO] OnDoneLoading sync enabled: 0
+2026-12-20 08:21:02.505: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-20 08:21:02.505: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-20 08:21:02.505: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 08:35:32.917: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 08:36:59.193: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.7ed18967\flutter_tools_chrome_device.6597ebe9\Default
+2026-12-20 08:36:59.193: [INFO] Profiles total count: 1
+2026-12-20 08:36:59.193: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.7ed18967\flutter_tools_chrome_device.6597ebe9\Default lastActive=null
+2026-12-20 08:36:59.193: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.7ed18967\flutter_tools_chrome_device.6597ebe9\Default
+2026-12-20 08:36:59.193: [INFO] VisibilityChanged: 0
+2026-12-20 08:36:59.262: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-20 08:36:59.263: [INFO] OnDoneLoading sync enabled: 0
+2026-12-20 08:36:59.263: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-20 08:36:59.263: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-20 08:36:59.263: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 08:38:47.189: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 08:48:09.435: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.e7e36b6a\flutter_tools_chrome_device.31e5d89a\Default
+2026-12-20 08:48:09.435: [INFO] Profiles total count: 1
+2026-12-20 08:48:09.435: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.e7e36b6a\flutter_tools_chrome_device.31e5d89a\Default lastActive=null
+2026-12-20 08:48:09.435: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.e7e36b6a\flutter_tools_chrome_device.31e5d89a\Default
+2026-12-20 08:48:09.435: [INFO] VisibilityChanged: 0
+2026-12-20 08:48:09.517: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-20 08:48:09.517: [INFO] OnDoneLoading sync enabled: 0
+2026-12-20 08:48:09.517: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-20 08:48:09.517: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-20 08:48:09.517: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 09:03:38.743: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 14:59:59.655: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.8a2c7a2e\flutter_tools_chrome_device.1071a31c\Default
+2026-12-20 14:59:59.655: [INFO] Profiles total count: 1
+2026-12-20 14:59:59.655: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.8a2c7a2e\flutter_tools_chrome_device.1071a31c\Default lastActive=null
+2026-12-20 14:59:59.655: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.8a2c7a2e\flutter_tools_chrome_device.1071a31c\Default
+2026-12-20 14:59:59.655: [INFO] VisibilityChanged: 0
+2026-12-20 14:59:59.742: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-20 14:59:59.742: [INFO] OnDoneLoading sync enabled: 0
+2026-12-20 14:59:59.742: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-20 14:59:59.742: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-20 14:59:59.742: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-20 15:25:18.385: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-21 07:28:23.406: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.ca5a808e\flutter_tools_chrome_device.b7ddb686\Default
+2026-12-21 07:28:23.406: [INFO] Profiles total count: 1
+2026-12-21 07:28:23.406: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.ca5a808e\flutter_tools_chrome_device.b7ddb686\Default lastActive=null
+2026-12-21 07:28:23.406: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.ca5a808e\flutter_tools_chrome_device.b7ddb686\Default
+2026-12-21 07:28:23.406: [INFO] VisibilityChanged: 0
+2026-12-21 07:28:23.498: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-21 07:28:23.499: [INFO] OnDoneLoading sync enabled: 0
+2026-12-21 07:28:23.499: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-21 07:28:23.499: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-21 07:28:23.499: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-21 07:31:46.299: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-21 08:57:31.771: [INFO] CurrentProfilePath: C:\Users\asus_\AppData\Local\Temp\flutter_tools.3ac343d6\flutter_tools_chrome_device.bc52cdb3\Default
+2026-12-21 08:57:31.771: [INFO] Profiles total count: 1
+2026-12-21 08:57:31.771: [INFO] Profile: name=Profile 1 path=C:\Users\asus_\AppData\Local\Temp\flutter_tools.3ac343d6\flutter_tools_chrome_device.bc52cdb3\Default lastActive=null
+2026-12-21 08:57:31.771: [INFO] LastUsedProfileDir: C:\Users\asus_\AppData\Local\Temp\flutter_tools.3ac343d6\flutter_tools_chrome_device.bc52cdb3\Default
+2026-12-21 08:57:31.771: [INFO] VisibilityChanged: 0
+2026-12-21 08:57:31.852: [INFO] RecordSyncInitDuration has_sync_been_enabled: 0 state: 0
+2026-12-21 08:57:31.853: [INFO] OnDoneLoading sync enabled: 0
+2026-12-21 08:57:31.853: [INFO] BookmarkModelLoaded, ids_reassigned: 0
+2026-12-21 08:57:31.853: [INFO] BookmarksLoadDropped droppedNodes=0
+2026-12-21 08:57:31.853: [INFO] BookmarksSnapshot Startup total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1
+2026-12-21 09:03:23.759: [INFO] BookmarksSnapshot Shutdown total=0 bar=0 other=0 mobile=0 showBar=0 showBarNTP=1

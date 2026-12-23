@@ -1,3 +1,7 @@
-2026/12/15-23:47:27.628 314 Reusing MANIFEST C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Sync Data\LevelDB/MANIFEST-000001
-2026/12/15-23:47:27.630 314 Recovering log #3
-2026/12/15-23:47:27.631 314 Reusing old log C:\Users\asus_\AppData\Local\Temp\flutter_tools.95d8bb8a\flutter_tools_chrome_device.31715019\Default\Sync Data\LevelDB/000003.log 
+2026/12/21-09:28:23.233 1724 Recovering log #4
+2026/12/21-09:28:23.233 1724 Level-0 table #6: started
+2026/12/21-09:28:23.234 1724 Level-0 table #6: 0 bytes OK
+2026/12/21-09:28:23.246 1724 Delete type=0 #3
+2026/12/21-09:28:23.246 1724 Delete type=0 #4
+2026/12/21-09:28:23.246 1724 Delete type=3 #1
+2026/12/21-09:28:23.246 1724 Delete type=3 #2

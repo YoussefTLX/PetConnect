@@ -1,0 +1,7 @@
+2026/12/20-17:23:19.826 6dc8 Recovering log #13
+2026/12/20-17:23:19.836 6dc8 Delete type=0 #13
+2026/12/20-17:23:19.836 6dc8 Delete type=3 #6
+2026/12/20-17:23:19.844 93c0 Level-0 table #19: started
+2026/12/20-17:23:19.846 93c0 Level-0 table #19: 626 bytes OK
+2026/12/20-17:23:19.848 93c0 Delete type=0 #17
+2026/12/20-17:23:19.849 3968 Manual compaction at level-0 from '\x00\x05\x00\x00\x00' @ 72057594037927935 : 1 .. '\x00\x06\x00\x00\x00' @ 0 : 0; will stop at (end)
